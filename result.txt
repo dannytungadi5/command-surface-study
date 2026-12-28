@@ -1,0 +1,192 @@
+TAP version 13
+# Subtest: ranking: prefix and consecutive matches beat scattered ones
+ok 1 - ranking: prefix and consecutive matches beat scattered ones
+  ---
+  duration_ms: 0.91906
+  type: 'test'
+  ...
+# Subtest: ranking: a word-start match beats a mid-word match
+ok 2 - ranking: a word-start match beats a mid-word match
+  ---
+  duration_ms: 0.16134
+  type: 'test'
+  ...
+# Subtest: ranking: every token must match
+ok 3 - ranking: every token must match
+  ---
+  duration_ms: 0.11043
+  type: 'test'
+  ...
+# Subtest: ranking: diacritics and case are folded
+ok 4 - ranking: diacritics and case are folded
+  ---
+  duration_ms: 0.13245
+  type: 'test'
+  ...
+# Subtest: ranking: empty query falls back to frecency, then title
+ok 5 - ranking: empty query falls back to frecency, then title
+  ---
+  duration_ms: 0.58227
+  type: 'test'
+  ...
+# Subtest: ranking: equal score and frecency resolve alphabetically, not by input order
+ok 6 - ranking: equal score and frecency resolve alphabetically, not by input order
+  ---
+  duration_ms: 0.130359
+  type: 'test'
+  ...
+# Subtest: ranking: frecency decays with a seven-day half-life
+ok 7 - ranking: frecency decays with a seven-day half-life
+  ---
+  duration_ms: 0.11508
+  type: 'test'
+  ...
+# Subtest: ranking: a stale favourite loses to a fresh one with the same count
+ok 8 - ranking: a stale favourite loses to a fresh one with the same count
+  ---
+  duration_ms: 0.08501
+  type: 'test'
+  ...
+# Subtest: ranking: limit caps results without reordering them
+ok 9 - ranking: limit caps results without reordering them
+  ---
+  duration_ms: 4.695609
+  type: 'test'
+  ...
+# Subtest: focus: Escape closes only at the root
+ok 10 - focus: Escape closes only at the root
+  ---
+  duration_ms: 0.408719
+  type: 'test'
+  ...
+# Subtest: focus: frames pop in order and the parent selection survives
+ok 11 - focus: frames pop in order and the parent selection survives
+  ---
+  duration_ms: 1.07835
+  type: 'test'
+  ...
+# Subtest: focus: the action panel opens only from a command frame
+ok 12 - focus: the action panel opens only from a command frame
+  ---
+  duration_ms: 0.1069
+  type: 'test'
+  ...
+# Subtest: focus: Mod+Escape returns to the root from any depth
+ok 13 - focus: Mod+Escape returns to the root from any depth
+  ---
+  duration_ms: 0.05739
+  type: 'test'
+  ...
+# Subtest: focus: selection is clamped when the list shrinks
+ok 14 - focus: selection is clamped when the list shrinks
+  ---
+  duration_ms: 0.10628
+  type: 'test'
+  ...
+# Subtest: focus: Tab cycles actions and Enter runs the focused one
+ok 15 - focus: Tab cycles actions and Enter runs the focused one
+  ---
+  duration_ms: 0.06477
+  type: 'test'
+  ...
+# Subtest: store: undo and redo restore both directions
+ok 16 - store: undo and redo restore both directions
+  ---
+  duration_ms: 0.24174
+  type: 'test'
+  ...
+# Subtest: store: same-kind edits inside the window coalesce into one undo step
+ok 17 - store: same-kind edits inside the window coalesce into one undo step
+  ---
+  duration_ms: 0.09439
+  type: 'test'
+  ...
+# Subtest: store: a different kind breaks the coalescing window
+ok 18 - store: a different kind breaks the coalescing window
+  ---
+  duration_ms: 0.0632
+  type: 'test'
+  ...
+# Subtest: store: persist then load returns the same items
+ok 19 - store: persist then load returns the same items
+  ---
+  duration_ms: 0.21253
+  type: 'test'
+  ...
+# Subtest: store: corrupt data is reported and does not poison the store
+ok 20 - store: corrupt data is reported and does not poison the store
+  ---
+  duration_ms: 0.854669
+  type: 'test'
+  ...
+# Subtest: store: a different schema version is discarded, not merged
+ok 21 - store: a different schema version is discarded, not merged
+  ---
+  duration_ms: 0.12824
+  type: 'test'
+  ...
+# Subtest: store: a quota failure keeps the in-memory state and reports it
+ok 22 - store: a quota failure keeps the in-memory state and reports it
+  ---
+  duration_ms: 0.1234
+  type: 'test'
+  ...
+# Subtest: async: progress is reported and clamped
+ok 23 - async: progress is reported and clamped
+  ---
+  duration_ms: 12.423945
+  type: 'test'
+  ...
+# Subtest: async: a cancel stops the state and the late result is ignored
+ok 24 - async: a cancel stops the state and the late result is ignored
+  ---
+  duration_ms: 1.36669
+  type: 'test'
+  ...
+# Subtest: async: a failure is surfaced, not swallowed
+ok 25 - async: a failure is surfaced, not swallowed
+  ---
+  duration_ms: 0.885529
+  type: 'test'
+  ...
+# Subtest: async: starting a second command invalidates the first
+ok 26 - async: starting a second command invalidates the first
+  ---
+  duration_ms: 0.4113
+  type: 'test'
+  ...
+# Subtest: async: cancel on an idle runner is a no-op
+ok 27 - async: cancel on an idle runner is a no-op
+  ---
+  duration_ms: 0.32158
+  type: 'test'
+  ...
+# Subtest: session: undo returns focus to the root and never leaves a dead frame
+ok 28 - session: undo returns focus to the root and never leaves a dead frame
+  ---
+  duration_ms: 0.24306
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.676233
+
+--- bench ---
+{
+  "items": 5000,
+  "queries": 200,
+  "matches": 177,
+  "limit": 20,
+  "median_ms": 4.84,
+  "p95_ms": 6.04,
+  "max_ms": 24.02,
+  "mean_ms": 5.16,
+  "node": "v22.24.0",
+  "ran_at": "2026-12-28T16:40:07.411Z"
+}

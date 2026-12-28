@@ -1,0 +1,12 @@
+{
+  "name": "clone-r1-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Three reusable interaction patterns: mode stack, focus restoration, one async flow with stale-result rejection.",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "bench": "node bench.mjs"
+  },
+  "license": "MIT"
+}
